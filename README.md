@@ -12,4 +12,4 @@ Moreover, I used pinia state management, vite unit-test, playwright integration 
 - run `npm run dev`
 
 # Spent Hours
-- 30 minutes
+- 1 hours
