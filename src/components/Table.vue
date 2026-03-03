@@ -1,11 +1,9 @@
 <script setup lang="ts">
-import { ref, computed } from "vue"
-import { useTableItemStore } from "@/stores/table-item"
+import { ref, computed } from 'vue'
+import AddItem from '@/components/AddItem.vue'
 
-
+import { useTableItemStore } from '@/stores/table-item'
 const itemsStore = useTableItemStore()
-const items = itemsStore.tableItems
-
 </script>
 
 <template>
@@ -23,7 +21,7 @@ const items = itemsStore.tableItems
         </tr>
       </thead>
       <tbody>
-        <tr v-for="item in items" :key="item.id">
+        <tr v-for="item in itemsStore.tableItems" :key="item.id">
           <td>{{ item.id }}</td>
           <td>{{ item.parent_id }}</td>
           <td>{{ item.name }}</td>
@@ -32,5 +30,7 @@ const items = itemsStore.tableItems
         </tr>
       </tbody>
     </table>
+
+    <AddItem />
   </div>
 </template>

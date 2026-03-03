@@ -15,7 +15,7 @@ import Table from './components/Table.vue'
 
   <main>
     <!-- <TheWelcome /> -->
-     <Table />
+    <Table />
   </main>
 </template>
 
