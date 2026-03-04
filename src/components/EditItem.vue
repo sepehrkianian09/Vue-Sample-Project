@@ -29,6 +29,6 @@ defineExpose({ start })
 
 <template>
   <CustomModal v-model="showModal" title="Edit Item">
-    <ItemForm :form-data="item" @submit-form="editItem" submit-title="Edit" />
+    <ItemForm :form-data="item" @submit-form="editItem" @cancel-form="showModal = false" submit-title="Edit" />
   </CustomModal>
 </template>

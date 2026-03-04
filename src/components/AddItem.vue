@@ -25,6 +25,6 @@ const newItem: Ref<TableItem> = ref({ id: '', parent_id: '', name: '', radius: 0
   <button @click="openModal">Add Item</button>
 
   <CustomModal v-model="showModal" title="Add Item">
-    <ItemForm :form-data="newItem" @submit-form="addItem" submit-title="Add" />
+    <ItemForm :form-data="newItem" @submit-form="addItem" @cancel-form="showModal = false" submit-title="Add"  />
   </CustomModal>
 </template>

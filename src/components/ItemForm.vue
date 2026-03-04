@@ -4,7 +4,8 @@ import { ref, watch, type Ref } from 'vue'
 
 // Emit: send data back to parent
 const emit = defineEmits<{
-  (e: 'submit-form', data: TableItem): void
+  (e: 'submit-form', data: TableItem): void,
+  (e: 'cancel-form', data: void): void
 }>()
 
 const submitForm = () => {
@@ -52,5 +53,6 @@ const props = defineProps<{
       </select>
     </div>
     <button type="submit">{{ props.submitTitle }}</button>
+    <button type="button" @click="emit('cancel-form')">Cancel</button>
   </form>
 </template>
