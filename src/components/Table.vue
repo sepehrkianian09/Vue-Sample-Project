@@ -54,5 +54,9 @@ const editItem = (item: TableItem, index: number) => {
 
     <AddItem />
     <EditItem ref="editItemRef" />
+
+    <div>
+      <button @click="itemsStore.save()">Save</button>
+    </div>
   </div>
 </template>
