@@ -49,10 +49,37 @@ const tableItems = ref<TableItem[]>([
   },
 ])
 
-const addTableItem = (item: TableItem) => {
-  tableItems.value.push(item)
-}
+import { z } from 'zod'
+const TableItemSchema = z.object({
+  id: z.string().min(3, 'ID is required'),
+  parent_id: z.string().min(3, 'Parent ID is required'),
+  name: z.string().min(2, 'Name is required'),
+  radius: z.number().min(0, 'Radius must be a positive number'),
+  type: z.string().min(2, 'Type is required'),
+})
+
+import { useErrorStore } from '@/stores/error'
 
 export const useTableItemStore = defineStore('table-item', () => {
+  const errorStore = useErrorStore()
+  const addTableItem = (item: TableItem) => {
+    const result = TableItemSchema.safeParse(item)
+    if (!result.success) {
+      const formattedErrors: Record<string, string> = {}
+
+      result.error.issues.forEach((err) => {
+        const field = String(err.path[0])
+        formattedErrors[field] = err.message
+      })
+
+      errorStore.setErrors(formattedErrors)
+      return false
+    }
+
+    errorStore.clearErrors()
+    tableItems.value.push(result.data)
+    return true
+  }
+
   return { tableItems, addTableItem }
 })

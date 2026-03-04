@@ -7,9 +7,10 @@ function openModal() {
   showModal.value = true
 }
 
+import { TableItem } from '@/stores/table-item'
 const newItem: TableItem = {
-  id: 0,
-  parent_id: 1,
+  id: '0',
+  parent_id: '1',
   name: 'steve',
   radius: 5,
   type: 'jesus',
@@ -18,8 +19,9 @@ const newItem: TableItem = {
 import { useTableItemStore } from '@/stores/table-item'
 const itemsStore = useTableItemStore()
 function addItem() {
-  itemsStore.addTableItem(newItem)
-  showModal.value = false
+  if (itemsStore.addTableItem(newItem)) {
+    showModal.value = false
+  }
 }
 </script>
 

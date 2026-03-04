@@ -1,7 +1,6 @@
 <script setup lang="ts">
-import HelloWorld from './components/HelloWorld.vue'
-import TheWelcome from './components/TheWelcome.vue'
 import Table from './components/Table.vue'
+import ErrorModal from './components/utils/ErrorModal.vue'
 </script>
 
 <template>
@@ -16,6 +15,7 @@ import Table from './components/Table.vue'
   <main>
     <!-- <TheWelcome /> -->
     <Table />
+    <ErrorModal />
   </main>
 </template>
 
