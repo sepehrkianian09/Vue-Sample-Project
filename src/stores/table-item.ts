@@ -58,28 +58,51 @@ const TableItemSchema = z.object({
   type: z.string().min(2, 'Type is required'),
 })
 
-import { useErrorStore } from '@/stores/error'
+const validateTableItem = (item: TableItem) => {
+  const result = TableItemSchema.safeParse(item)
+  if (!result.success) {
+    const formattedErrors: Record<string, string> = {}
 
-export const useTableItemStore = defineStore('table-item', () => {
-  const errorStore = useErrorStore()
-  const addTableItem = (item: TableItem) => {
-    const result = TableItemSchema.safeParse(item)
-    if (!result.success) {
-      const formattedErrors: Record<string, string> = {}
+    result.error.issues.forEach((err) => {
+      const field = String(err.path[0])
+      formattedErrors[field] = err.message
+    })
 
-      result.error.issues.forEach((err) => {
-        const field = String(err.path[0])
-        formattedErrors[field] = err.message
-      })
-
-      errorStore.setErrors(formattedErrors)
-      return false
-    }
-
-    errorStore.clearErrors()
-    tableItems.value.push(result.data)
-    return true
+    errorStore.setErrors(formattedErrors)
+    return false
   }
 
-  return { tableItems, addTableItem }
+  errorStore.clearErrors()
+  return true
+}
+
+const editTableItem = (index: number, updatedItem: TableItem) => {
+  if (validateTableItem(updatedItem)) {
+    tableItems.value[index] = updatedItem
+    return true
+  }
+  return false
+}
+
+const deleteTableItem = (index: number) => {
+  tableItems.value.splice(index, 1)
+}
+
+import { useErrorStore } from '@/stores/error'
+
+let errorStore: ReturnType<typeof useErrorStore>
+export const useTableItemStore = defineStore('table-item', () => {
+  if (!errorStore) {
+    errorStore = useErrorStore()
+  }
+
+  const addTableItem = (item: TableItem) => {
+    if (validateTableItem(item)) {
+      tableItems.value.push(item)
+      return true
+    }
+    return false
+  }
+
+  return { tableItems, addTableItem, editTableItem, deleteTableItem }
 })
