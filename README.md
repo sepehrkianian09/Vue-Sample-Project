@@ -14,4 +14,4 @@ Moreover, I used pinia state management, vite unit-test, playwright integration 
 
 # Spent Hours
 
-- 1 hours
+- 4 hours
