@@ -6,6 +6,8 @@ this project is based on vue3 (composition-api) + typescript.
 
 Moreover, I used pinia state management, vite unit-test, playwright integration test, and oxfmt code formatter.
 
+I used 'zod' for validation.
+
 # Setup and Run
 
 - install node 22
