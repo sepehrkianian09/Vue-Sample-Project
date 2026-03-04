@@ -7,12 +7,10 @@ function openModal() {
   showModal.value = true
 }
 
-import { TableItem } from '@/stores/table-item'
-
 const itemIndex: Ref<number> = ref(-1)
 import { useTableItemStore } from '@/stores/table-item'
 import ItemForm from './ItemForm.vue'
-import { it } from 'zod/locales'
+import type { TableItem } from '@/schemas/table-item'
 const itemsStore = useTableItemStore()
 function editItem(item: TableItem) {
   if (itemsStore.editTableItem(itemIndex.value, item)) {
@@ -20,7 +18,7 @@ function editItem(item: TableItem) {
   }
 }
 
-const item: Ref<TableItem> = ref({ id: '', parent_id: '', name: '', radius: 0, type: '' })
+const item: Ref<TableItem> = ref({ id: '', parent_id: '', name: '', radius: 0, type: 'bubble' })
 const start = (newItem: TableItem, newIndex: number) => {
   item.value = { ...newItem }
   itemIndex.value = newIndex

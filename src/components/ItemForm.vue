@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { TableItem } from '@/stores/table-item'
+import type { TableItem } from '@/schemas/table-item';
 import { ref, watch, type Ref } from 'vue'
 
 // Emit: send data back to parent
@@ -45,7 +45,11 @@ const props = defineProps<{
     </div>
     <div>
       <label for="type">Type:</label>
-      <input id="type" v-model="props.formData.type" required />
+      <select id="type" v-model="props.formData.type" required>
+        <option value="bubble">Bubble</option>
+        <option value="crack">Crack</option>
+        <option value="scratch">Scratch</option>
+      </select>
     </div>
     <button type="submit">{{ props.submitTitle }}</button>
   </form>

@@ -2,7 +2,7 @@
 import { ref, computed } from 'vue'
 import AddItem from '@/components/AddItem.vue'
 
-import { TableItem, useTableItemStore } from '@/stores/table-item'
+import { useTableItemStore } from '@/stores/table-item'
 const itemsStore = useTableItemStore()
 
 const deleteItem = (index: number) => {
@@ -11,6 +11,7 @@ const deleteItem = (index: number) => {
 }
 
 import EditItem from './EditItem.vue'
+import type { TableItem } from '@/schemas/table-item'
 const editItemRef = ref<InstanceType<typeof EditItem>>()
 const editItem = (item: TableItem, index: number) => {
   if (editItemRef.value) {

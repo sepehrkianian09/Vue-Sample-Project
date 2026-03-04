@@ -1,23 +1,24 @@
 <script setup lang="ts">
 import CustomModal from '@/components/utils/CustomModal.vue'
 
-import { ref } from 'vue'
+import { ref, type Ref } from 'vue'
 const showModal = ref(false)
 function openModal() {
   showModal.value = true
 }
 
-import { TableItem, useTableItemStore } from '@/stores/table-item'
+import { useTableItemStore } from '@/stores/table-item'
 import ItemForm from './ItemForm.vue'
+import type { TableItem } from '@/schemas/table-item'
 const itemsStore = useTableItemStore()
 function addItem(item: TableItem) {
   if (itemsStore.addTableItem(item)) {
     showModal.value = false
-    newItem.value = { id: '', parent_id: '', name: '', radius: 0, type: '' }
+    newItem.value = { id: '', parent_id: '', name: '', radius: 0, type: 'bubble' }
   }
 }
 
-const newItem = ref({ id: '', parent_id: '', name: '', radius: 0, type: '' })
+const newItem: Ref<TableItem> = ref({ id: '', parent_id: '', name: '', radius: 0, type: 'bubble' })
 </script>
 
 <template>
