@@ -22,9 +22,9 @@ function editItem(item: TableItem) {
 
 const item: Ref<TableItem> = ref({ id: '', parent_id: '', name: '', radius: 0, type: '' })
 const start = (newItem: TableItem, newIndex: number) => {
-    item.value = { ...newItem }
-    itemIndex.value = newIndex
-    openModal()
+  item.value = { ...newItem }
+  itemIndex.value = newIndex
+  openModal()
 }
 defineExpose({ start })
 </script>

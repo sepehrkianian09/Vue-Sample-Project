@@ -14,10 +14,9 @@ const submitForm = () => {
 
 // Props: receive object from parent
 const props = defineProps<{
-  formData: TableItem,
+  formData: TableItem
   submitTitle: string
 }>()
-
 </script>
 
 <template>
@@ -36,7 +35,13 @@ const props = defineProps<{
     </div>
     <div>
       <label for="radius">Radius:</label>
-      <input id="radius" type="number" step="0.01" v-model.number="props.formData.radius" required />
+      <input
+        id="radius"
+        type="number"
+        step="0.01"
+        v-model.number="props.formData.radius"
+        required
+      />
     </div>
     <div>
       <label for="type">Type:</label>

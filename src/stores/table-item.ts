@@ -58,26 +58,16 @@ const TableItemSchema = z.object({
   type: z.string().min(2, 'Type is required'),
 })
 
-const validateTableItem = (item: TableItem) => {
-  const result = TableItemSchema.safeParse(item)
-  if (!result.success) {
-    const formattedErrors: Record<string, string> = {}
-
-    result.error.issues.forEach((err) => {
-      const field = String(err.path[0])
-      formattedErrors[field] = err.message
-    })
-
-    errorStore.setErrors(formattedErrors)
-    return false
+const addTableItem = (item: TableItem) => {
+  if (errorStore.validateObject(TableItemSchema, item)) {
+    tableItems.value.push(item)
+    return true
   }
-
-  errorStore.clearErrors()
-  return true
+  return false
 }
 
 const editTableItem = (index: number, updatedItem: TableItem) => {
-  if (validateTableItem(updatedItem)) {
+  if (errorStore.validateObject(TableItemSchema, updatedItem)) {
     tableItems.value[index] = updatedItem
     return true
   }
@@ -94,14 +84,6 @@ let errorStore: ReturnType<typeof useErrorStore>
 export const useTableItemStore = defineStore('table-item', () => {
   if (!errorStore) {
     errorStore = useErrorStore()
-  }
-
-  const addTableItem = (item: TableItem) => {
-    if (validateTableItem(item)) {
-      tableItems.value.push(item)
-      return true
-    }
-    return false
   }
 
   return { tableItems, addTableItem, editTableItem, deleteTableItem }
